@@ -18,6 +18,7 @@ git push                # push the new commit to the remote repo
 ## Prompt
 
 You are building an app and have to store data about user profiles. Each user profile is represented by an Object with an `id`, `username` and `password`. Below you will find two ways of grouping together these user objects, an array of objects and an object of objects:
+
 ```js
 const usersArray = [
   {
@@ -61,3 +62,38 @@ Compare and contrast these two options. Which would _you_ choose and why? What a
 ### Response
 
 Add your response here...
+
+Here’s a clean version you can copy and paste for your assignment 👇
+
+---
+
+When storing user profiles, we can use either an **array of objects** or an **object of objects**.
+
+**Array of objects:**
+
+```js
+const usersArray = [
+  { id: 214, username: "Spongebob", password: "dandelion" },
+  { id: 592, username: "Squidward", password: "clarinet" },
+  { id: 723, username: "Patrick", password: "whoareyoupeople???" },
+];
+```
+
+- Easy to loop through and display
+- Slower to find one specific user since you have to check each one
+
+**Object of objects:**
+
+```js
+const usersObject = {
+  Spongebob: { id: 214, username: "Spongebob", password: "dandelion" },
+  Squidward: { id: 592, username: "Squidward", password: "clarinet" },
+  Patrick: { id: 723, username: "Patrick", password: "whoareyoupeople???" },
+};
+```
+
+- Faster to find or update a user (`usersObject['Patrick']`)
+- Harder to loop through and not good if usernames can change
+
+**Final answer:**
+I would choose the **object of objects** because it makes it faster and easier to find, add, or update users by their username or id. However, if I mostly need to show all users in a list, an **array of objects** would be better.
